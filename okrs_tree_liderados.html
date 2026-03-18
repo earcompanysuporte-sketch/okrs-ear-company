@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKR - EAR COMPANY | ABR - JUN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-yellow: #000000;
+            --primary-dark: #ffffff;
+            --secondary-dark: #f5f5f5;
+            --card-dark: #ffffff;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --text-primary: #ffffff;
+            --text-secondary: #666666;
+            --border-light: #cccccc;
+            --line-color: #000000;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            padding: 30px 20px;
+            overflow-x: auto;
+        }
+
+        .container {
+            max-width: 100%;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, #000000 100%);
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ===== WRAPPER COM SVG ===== */
+        .tree-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 100px;
+            padding: 40px 20px;
+        }
+
+        svg.connectors {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* ===== NÍVEIS ===== */
+        .level {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            gap: 80px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .level-company {
+            margin-bottom: 100px;
+        }
+
+        .level-ceo {
+            margin-bottom: 120px;
+        }
+
+        .level-managers {
+            margin-bottom: 120px;
+            gap: 80px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #level3 {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            gap: 100px;
+            flex-wrap: wrap;
+            position: relative;
+            flex-direction: row;
+            margin-bottom: 80px;
+        }
+
+        .manager-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 80px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .subordinates-level {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            position: relative;
+            width: 100%;
+            align-items: flex-start;
+            margin-bottom: 100px;
+            padding: 0 20px;
+        }
+
+        /* ===== CARDS/NODES ===== */
+        .node {
+            background: var(--card-dark);
+            border: 3px solid var(--primary-yellow);
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: visible;
+            min-width: 280px;
+            flex-shrink: 0;
+        }
+
+        .node::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-yellow), #000000);
+        }
+
+        /* ===== NODE LIDERADO (MENOR) ===== */
+        .node-subordinate {
+            background: var(--card-dark);
+            border: 2px solid #cccccc;
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: visible;
+            min-width: 240px;
+            flex-shrink: 0;
+        }
+
+        .node-subordinate:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-yellow);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .node-subordinate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #cccccc, #cccccc);
+        }
+
+        /* ===== HEADER DO NODE ===== */
+        .node-header {
+            background: linear-gradient(135deg, var(--primary-yellow), #000000);
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 0.95em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .node-subordinate .node-header {
+            background: linear-gradient(135deg, #cccccc, #cccccc);
+            color: #000000;
+            font-size: 0.9em;
+        }
+
+        .node-header .role {
+            flex: 1;
+        }
+
+        .node-header .toggle {
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+
+        .node.collapsed .toggle {
+            transform: rotate(90deg);
+        }
+
+        /* ===== PROGRESSO ===== */
+        .progress-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-node {
+            flex: 1;
+            height: 24px;
+            background: var(--secondary-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+
+        .progress-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.7em;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            border-radius: 12px;
+        }
+
+        .progress-fill.green {
+            background: var(--accent-green);
+        }
+
+        .progress-fill.yellow {
+            background: var(--accent-yellow);
+        }
+
+        .progress-fill.red {
+            background: var(--accent-red);
+        }
+
+        .progress-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .progress-badge.green {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .progress-badge.yellow {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-yellow);
+            border: 1px solid var(--accent-yellow);
+        }
+
+        .progress-badge.red {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        /* ===== CONTEÚDO ===== */
+        .node-content {
+            overflow: visible;
+            margin-bottom: 10px;
+        }
+
+        .node.collapsed .node-content {
+            display: none;
+        }
+
+        /* ===== OBJETIVOS ===== */
+        .objectives {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .objective-item {
+            background: var(--secondary-dark);
+            border-left: 3px solid var(--primary-yellow);
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        .objective-title {
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 6px;
+        }
+
+        .objective-krs {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .kr-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8em;
+            color: var(--text-secondary);
+        }
+
+        .kr-row input {
+            width: 45px;
+            padding: 3px 5px;
+            border: 1px solid var(--border-light);
+            background: var(--primary-dark);
+            color: #000000;
+            border-radius: 3px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.85em;
+            font-family: 'Poppins';
+        }
+
+        .kr-row input:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .kr-bar {
+            width: 60px;
+            height: 14px;
+            background: var(--primary-dark);
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+
+        .kr-bar-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== BOTÕES ===== */
+        .node-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75em;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-add {
+            background: var(--accent-green);
+            color: #fff;
+        }
+
+        .btn-add:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+
+        .btn-remove {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 4px 8px;
+            font-size: 0.7em;
+        }
+
+        .btn-remove:hover {
+            background: #dc2626;
+        }
+
+        .btn-remove:disabled {
+            background: #999;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .btn-remove:disabled:hover {
+            background: #999;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node {
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-footer {
+            background: var(--card-dark);
+            border: 2px solid var(--primary-yellow);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 60px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-footer h2 {
+            color: #000000;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            background: var(--secondary-dark);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #000000;
+        }
+
+        .metric-label {
+            font-size: 0.85em;
+            color: #333333;
+            margin-top: 5px;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-export {
+            background: var(--primary-yellow);
+            color: #000;
+            padding: 10px 20px;
+            font-weight: 700;
+        }
+
+        .btn-export:hover {
+            background: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .node {
+                min-width: 260px;
+            }
+
+            .level-managers {
+                gap: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .node {
+                min-width: 240px;
+            }
+
+            .level-managers {
+                gap: 40px;
+            }
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card-dark);
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-yellow);
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-yellow), #000000);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.2em;
+            text-align: center;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #000000;
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            padding: 10px;
+            border: 1px solid var(--border-light);
+            background: var(--secondary-dark);
+            color: #000000;
+            border-radius: 4px;
+            font-family: 'Poppins';
+            font-size: 0.95em;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-modal-confirm {
+            background: var(--accent-green);
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Poppins';
+            transition: all 0.2s;
+        }
+
+        .btn-modal-confirm:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+
+        .btn-modal-cancel {
+            background: var(--border-light);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Poppins';
+            transition: all 0.2s;
+        }
+
+        .btn-modal-cancel:hover {
+            background: #cccccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>OKR - EAR COMPANY | ABR - JUN</h1>
+        </div>
+
+        <!-- ÁRVORE COM SVG -->
+        <div class="tree-wrapper">
+            <svg class="connectors" id="connectorSVG"></svg>
+
+            <div class="content">
+                <!-- NÍVEL 0: EMPRESA -->
+                <div class="level level-company">
+                    <div class="node" id="companyNode">
+                        <div class="node-header">
+                            <span class="role">🏢 EAR COMPANY</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="progress-display">
+                            <div class="progress-bar-node">
+                                <div class="progress-fill green" id="companyProgress" style="width: 0%">0%</div>
+                            </div>
+                            <div class="progress-badge green" id="companyStatus">0%</div>
+                        </div>
+                        <div class="node-content">
+                            <input type="text" id="companyObjective" placeholder="Meta geral da empresa..." style="width: 100%; padding: 8px; border: 1px solid var(--border-light); background: var(--secondary-dark); color: #000000; border-radius: 4px; margin-bottom: 10px; font-family: 'Poppins';">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NÍVEL 1: CEO -->
+                <div style="width: 100%; text-align: center; margin-bottom: 30px;">
+                    <button class="btn-add" onclick="showAddManagerModal()" style="padding: 12px 30px; font-size: 0.95em; background: #000000; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">+ Adicionar C-LEVEL</button>
+                </div>
+                <div class="level level-ceo">
+                    <div class="node" id="ceoNode">
+                        <div class="node-header">
+                            <span class="role" id="ceoNameDisplay" onclick="editCEOName(this)" style="cursor: pointer; flex: 1;">👔 CEO - Erik Alexandre</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="progress-display">
+                            <div class="progress-bar-node">
+                                <div class="progress-fill green" id="ceoProgress" style="width: 0%">0%</div>
+                            </div>
+                            <div class="progress-badge green" id="ceoStatus">0%</div>
+                        </div>
+                        <div class="node-content" id="ceoObjectives">
+                            <!-- Objetivos do CEO -->
+                        </div>
+                        <div class="node-actions">
+                            <button class="btn-add" onclick="addCEOObjective()">+ Objetivo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NÍVEL 2: GERENTES E LIDERADOS -->
+                <div class="level level-managers" id="level2">
+                    <!-- Gerentes com liderados abaixo serão inseridos aqui -->
+                </div>
+
+                <!-- NÍVEL 3: SUBORDINADOS DOS SUBORDINADOS (Liderados dos Líderes Operacionais) -->
+                <div class="level level-managers" id="level3">
+                    <!-- Liderados dos líderes operacionais serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD FOOTER -->
+        <div class="dashboard-footer">
+            <h2>📊 Dashboard de Acompanhamento</h2>
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-value" id="totalOKRs">0</div>
+                    <div class="metric-label">Total OKRs</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="avgCompletion">0%</div>
+                    <div class="metric-label">Média de Progresso</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="onTrackCount">0</div>
+                    <div class="metric-label">🟢 No Alvo</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="atRiskCount">0</div>
+                    <div class="metric-label">🟡 Atenção</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="offTrackCount">0</div>
+                    <div class="metric-label">🔴 Fora da Meta</div>
+                </div>
+            </div>
+            <div class="export-buttons">
+                <button class="btn-export" onclick="exportJSON()">📥 JSON</button>
+                <button class="btn-export" onclick="exportCSV()">📊 CSV</button>
+                <button class="btn-export" onclick="showBackupHistory()" style="margin-left: 20px;">⏰ Histórico de Backup</button>
+                <button class="btn-export" onclick="toggleAdminMode()" style="background: ${isAdmin ? '#ff6b6b' : '#cccccc'}; margin-left: 20px;">
+                    ${isAdmin ? '🔓 Admin ATIVO' : '🔒 Modo Admin'}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA ADICIONAR LIDERADO -->
+    <div class="modal" id="addSubordinateModal">
+        <div class="modal-content">
+            <div class="modal-header">+ Adicionar Liderado</div>
+            <form class="modal-form" onsubmit="confirmAddSubordinate(event)">
+                <div class="form-group">
+                    <label for="subordinateArea">Área/Cargo (ex: Account 1)</label>
+                    <input type="text" id="subordinateArea" placeholder="Digitar área..." required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="subordinateName">Nome do Liderado</label>
+                    <input type="text" id="subordinateName" placeholder="Digitar nome..." required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-cancel" onclick="closeAddSubordinateModal()">Cancelar</button>
+                    <button type="submit" class="btn-modal-confirm">Adicionar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PARA ADICIONAR NOVO C-LEVEL -->
+    <div class="modal" id="addManagerModal">
+        <div class="modal-content">
+            <div class="modal-header">+ Adicionar Novo C-LEVEL</div>
+            <form class="modal-form" onsubmit="confirmAddManager(event)">
+                <div class="form-group">
+                    <label for="managerName">Nome do C-LEVEL</label>
+                    <input type="text" id="managerName" placeholder="Ex: RH, Operacional" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="managerRole">Título (ex: 👨‍💼 RH - João Silva)</label>
+                    <input type="text" id="managerRole" placeholder="Ex: 👨‍💼 RH - João Silva" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-cancel" onclick="closeAddManagerModal()">Cancelar</button>
+                    <button type="submit" class="btn-modal-confirm">Adicionar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ===== DADOS =====
+        const data = {
+            company: { objective: "", progress: 0 },
+            ceo: { objectives: [] },
+            managers: [
+                { 
+                    name: "CTI", 
+                    role: "👨‍💼 CTI - Dev", 
+                    icon: "💻", 
+                    objectives: [], 
+                    subordinates: [] 
+                },
+                { 
+                    name: "CFO", 
+                    role: "💰 CFO - Financeiro", 
+                    icon: "💹", 
+                    objectives: [], 
+                    subordinates: [] 
+                },
+                { 
+                    name: "COO", 
+                    role: "⚙️ COO - João Witor", 
+                    icon: "🔧", 
+                    objectives: [], 
+                    subordinates: [
+                        { id: 101, area: "Account 1", name: "Deborah", objectives: [], subordinates: [] },
+                        { id: 102, area: "Account 2", name: "NICOLAS", objectives: [], subordinates: [] }
+                    ] 
+                },
+                { 
+                    name: "CMO", 
+                    role: "📢 CMO - Marketing", 
+                    icon: "🎯", 
+                    objectives: [], 
+                    subordinates: [] 
+                }
+            ]
+        };
+
+        // ===== SISTEMA DE ADMIN =====
+        let isAdmin = localStorage.getItem('okrsAdmin') === 'true';
+
+        function toggleAdminMode() {
+            const password = prompt('Digite a senha de administrador:');
+            if (password === 'EAR2024' || password === 'admin') {
+                isAdmin = !isAdmin;
+                localStorage.setItem('okrsAdmin', isAdmin);
+                alert(isAdmin ? '✅ Modo Admin ATIVADO' : '❌ Modo Admin DESATIVADO');
+                render();
+            } else {
+                alert('❌ Senha incorreta!');
+            }
+        }
+
+        // ===== SISTEMA DE NOTIFICAÇÕES (DESABILITADO) =====
+        // Funções de notificação removidas para melhor performance
+
+        // ===== BACKUP AUTOMÁTICO =====
+        function createBackup() {
+            const backup = {
+                timestamp: new Date().toLocaleString('pt-BR'),
+                data: JSON.parse(JSON.stringify(data))
+            };
+            
+            let backups = JSON.parse(localStorage.getItem('okrsBackups') || '[]');
+            backups.unshift(backup);
+            
+            // Manter apenas últimos 20 backups
+            if (backups.length > 20) {
+                backups = backups.slice(0, 20);
+            }
+            
+            localStorage.setItem('okrsBackups', JSON.stringify(backups));
+        }
+
+        function restoreBackup(index) {
+            const backups = JSON.parse(localStorage.getItem('okrsBackups') || '[]');
+            if (backups[index]) {
+                data = JSON.parse(JSON.stringify(backups[index].data));
+                render();
+                alert('✅ Backup restaurado com sucesso!');
+            }
+        }
+
+        function showBackupHistory() {
+            const backups = JSON.parse(localStorage.getItem('okrsBackups') || '[]');
+            if (backups.length === 0) {
+                alert('Nenhum backup disponível');
+                return;
+            }
+
+            let list = 'Histórico de Backups:\n\n';
+            backups.forEach((backup, idx) => {
+                list += `${idx + 1}. ${backup.timestamp}\n`;
+            });
+            list += '\n(Use o console para restaurar: restoreBackup(índice))';
+            alert(list);
+        }
+
+        // ===== SISTEMA DE MONITORAMENTO DE KRs (DESABILITADO) =====
+        // Funções de monitoramento removidas
+
+        // ===== CALCULAR STATUS =====
+        function calculateStatus(progress) {
+            if (progress >= 0.8) return { status: 'green', text: '✓ No Alvo' };
+            if (progress >= 0.4) return { status: 'yellow', text: '⚠ Atenção' };
+            return { status: 'red', text: '✗ Fora da Meta' };
+        }
+
+        function getPercent(progress) {
+            return Math.round(progress * 100);
+        }
+
+        // ===== CALCULAR PROGRESSO OBJETIVO =====
+        function calculateObjectiveProgress(objective) {
+            if (objective.keyResults.length === 0) return 0;
+            const avg = objective.keyResults.reduce((sum, kr) => {
+                return sum + Math.min(kr.current / (kr.target || 1), 1);
+            }, 0) / objective.keyResults.length;
+            objective.progress = parseFloat(avg.toFixed(2));
+            return objective.progress;
+        }
+
+        // ===== ADICIONAR OBJETIVO CEO =====
+        function addCEOObjective() {
+            const obj = {
+                id: Date.now(),
+                title: "",
+                keyResults: [
+                    { id: Date.now() + 1, title: "", current: 0, target: 100 }
+                ],
+                progress: 0
+            };
+            data.ceo.objectives.push(obj);
+            render();
+        }
+
+        // ===== ATUALIZAR KR VALUE =====
+        function updateKRValue(level, managerIdx, objIdx, krIdx, value) {
+            const num = parseFloat(value) || 0;
+            let obj;
+            if (level === 'ceo') {
+                obj = data.ceo.objectives[objIdx];
+            } else if (level === 'manager') {
+                obj = data.managers[managerIdx].objectives[objIdx];
+            } else if (level === 'subordinate') {
+                obj = data.managers[managerIdx].subordinates[objIdx].objectives[krIdx];
+            }
+            obj.keyResults[krIdx].current = num;
+            calculateObjectiveProgress(obj);
+            render();
+        }
+
+        // ===== GERENCIAR SUBORDINADOS =====
+        let currentManagerIdx = null;
+        let currentSubordinateIdx = null;
+        let currentLevel = null; // 'manager' ou 'subordinate'
+
+        function showAddSubordinateModal(managerIdx, subordinateIdx = null) {
+            if (subordinateIdx !== null) {
+                // Adicionando subordinado de um subordinado (nível 5)
+                currentLevel = 'subordinate';
+                currentManagerIdx = managerIdx;
+                currentSubordinateIdx = subordinateIdx;
+            } else {
+                // Adicionando subordinado de um gerente (nível 4)
+                currentLevel = 'manager';
+                currentManagerIdx = managerIdx;
+                currentSubordinateIdx = null;
+            }
+            
+            document.getElementById('addSubordinateModal').classList.add('show');
+            document.getElementById('subordinateArea').value = '';
+            document.getElementById('subordinateName').value = '';
+            document.getElementById('subordinateArea').focus();
+        }
+
+        function closeAddSubordinateModal() {
+            document.getElementById('addSubordinateModal').classList.remove('show');
+            currentManagerIdx = null;
+            currentSubordinateIdx = null;
+            currentLevel = null;
+        }
+
+        function confirmAddSubordinate(event) {
+            event.preventDefault();
+            
+            const area = document.getElementById('subordinateArea').value.trim();
+            const name = document.getElementById('subordinateName').value.trim();
+            
+            if (!area || !name) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+            
+            if (currentLevel === 'manager' && currentManagerIdx !== null) {
+                // Adicionando subordinado a um gerente
+                if (!data.managers[currentManagerIdx].subordinates) {
+                    data.managers[currentManagerIdx].subordinates = [];
+                }
+                
+                data.managers[currentManagerIdx].subordinates.push({
+                    id: Date.now(),
+                    area: area,
+                    name: name,
+                    objectives: [],
+                    subordinates: []
+                });
+            } else if (currentLevel === 'subordinate' && currentManagerIdx !== null && currentSubordinateIdx !== null) {
+                // Adicionando subordinado a um subordinado
+                if (!data.managers[currentManagerIdx].subordinates[currentSubordinateIdx].subordinates) {
+                    data.managers[currentManagerIdx].subordinates[currentSubordinateIdx].subordinates = [];
+                }
+                
+                data.managers[currentManagerIdx].subordinates[currentSubordinateIdx].subordinates.push({
+                    id: Date.now(),
+                    area: area,
+                    name: name,
+                    objectives: [],
+                    subordinates: []
+                });
+            }
+            
+            closeAddSubordinateModal();
+            render();
+        }
+
+        // Fechar modal ao clicar fora
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('addSubordinateModal');
+            if (event.target === modal) {
+                closeAddSubordinateModal();
+            }
+        });
+
+        // Fechar modal ao pressionar ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeAddSubordinateModal();
+            }
+        });
+
+        // ===== FUNÇÕES PARA C-LEVEL =====
+        function showAddManagerModal() {
+            document.getElementById('addManagerModal').classList.add('show');
+            document.getElementById('managerName').value = '';
+            document.getElementById('managerRole').value = '';
+            document.getElementById('managerName').focus();
+        }
+
+        function closeAddManagerModal() {
+            document.getElementById('addManagerModal').classList.remove('show');
+        }
+
+        function confirmAddManager(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('managerName').value.trim();
+            const role = document.getElementById('managerRole').value.trim();
+            
+            if (!name || !role) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+            
+            data.managers.push({
+                name: name,
+                role: role,
+                objectives: [],
+                subordinates: []
+            });
+            
+            closeAddManagerModal();
+            render();
+        }
+
+        function removeManager(managerIdx) {
+            if (!isAdmin) {
+                alert('❌ Apenas administradores podem deletar C-LEVELs!');
+                return;
+            }
+            if (confirm(`Tem certeza que deseja remover "${data.managers[managerIdx].role}"? Todos os seus liderados também serão removidos.`)) {
+                data.managers.splice(managerIdx, 1);
+                render();
+            }
+        }
+
+        // Fechar modal de C-LEVEL ao clicar fora
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('addManagerModal');
+            if (event.target === modal) {
+                closeAddManagerModal();
+            }
+        });
+
+        // ===== EDITAR NOME =====
+        function editName(element, managerIdx, subIdx = null, subsubIdx = null) {
+            const currentName = element.textContent;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentName;
+            input.style.width = '100%';
+            input.style.padding = '5px';
+            input.style.border = '2px solid #000000';
+            input.style.borderRadius = '3px';
+            input.style.background = 'var(--secondary-dark)';
+            input.style.color = '#000000';
+            input.style.fontWeight = '600';
+            input.style.fontFamily = 'Poppins';
+            input.style.fontSize = '0.9em';
+
+            element.replaceWith(input);
+            input.focus();
+            input.select();
+
+            function saveName() {
+                const newName = input.value.trim();
+                if (newName) {
+                    if (subsubIdx !== null) {
+                        // Nível 3: subordinado do subordinado
+                        data.managers[managerIdx].subordinates[subIdx].subordinates[subsubIdx].name = newName;
+                    } else if (subIdx !== null) {
+                        // Nível 2: subordinado do gerente
+                        data.managers[managerIdx].subordinates[subIdx].name = newName;
+                    }
+                    render();
+                } else {
+                    const span = document.createElement('span');
+                    span.textContent = currentName;
+                    span.style.cursor = 'pointer';
+                    span.style.fontWeight = '600';
+                    span.style.color = '#000000';
+                    span.onclick = function(e) {
+                        e.preventDefault();
+                        editName(span, managerIdx, subIdx, subsubIdx);
+                    };
+                    input.replaceWith(span);
+                }
+            }
+
+            input.addEventListener('blur', saveName);
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    saveName();
+                }
+            });
+        }
+
+        function editManagerRole(element, managerIdx) {
+            const currentRole = element.textContent;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentRole;
+            input.style.width = '100%';
+            input.style.padding = '8px';
+            input.style.border = '2px solid #000000';
+            input.style.borderRadius = '3px';
+            input.style.background = 'var(--secondary-dark)';
+            input.style.color = '#000000';
+            input.style.fontWeight = '600';
+            input.style.fontFamily = 'Poppins';
+            input.style.fontSize = '0.95em';
+
+            element.replaceWith(input);
+            input.focus();
+            input.select();
+
+            function saveRole() {
+                const newRole = input.value.trim();
+                if (newRole) {
+                    data.managers[managerIdx].role = newRole;
+                    render();
+                } else {
+                    const span = document.createElement('span');
+                    span.textContent = currentRole;
+                    span.style.cursor = 'pointer';
+                    span.style.fontWeight = '600';
+                    span.style.color = '#000000';
+                    span.style.flex = '1';
+                    span.onclick = function(e) {
+                        e.preventDefault();
+                        editManagerRole(span, managerIdx);
+                    };
+                    input.replaceWith(span);
+                }
+            }
+
+            input.addEventListener('blur', saveRole);
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    saveRole();
+                }
+            });
+        }
+
+        function editCEOName(element) {
+            const currentName = element.textContent;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentName;
+            input.style.width = '100%';
+            input.style.padding = '8px';
+            input.style.border = '2px solid #000000';
+            input.style.borderRadius = '3px';
+            input.style.background = 'var(--secondary-dark)';
+            input.style.color = '#000000';
+            input.style.fontWeight = '600';
+            input.style.fontFamily = 'Poppins';
+            input.style.fontSize = '0.95em';
+
+            element.replaceWith(input);
+            input.focus();
+            input.select();
+
+            function saveName() {
+                const newName = input.value.trim();
+                if (newName) {
+                    // Salvar em localStorage com identificador
+                    localStorage.setItem('ceoName', newName);
+                    render();
+                } else {
+                    const span = document.createElement('span');
+                    span.textContent = currentName;
+                    span.style.cursor = 'pointer';
+                    span.style.fontWeight = '600';
+                    span.style.color = '#000000';
+                    span.style.flex = '1';
+                    span.onclick = function(e) {
+                        e.preventDefault();
+                        editCEOName(span);
+                    };
+                    input.replaceWith(span);
+                }
+            }
+
+            input.addEventListener('blur', saveName);
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    saveName();
+                }
+            });
+        }
+
+        function removeSubordinate(managerIdx, subIdx) {
+            if (!isAdmin) {
+                alert('❌ Apenas administradores podem deletar quadros!');
+                return;
+            }
+            if (confirm('Tem certeza que deseja remover este liderado?')) {
+                data.managers[managerIdx].subordinates.splice(subIdx, 1);
+                render();
+            }
+        }
+
+        function removeSubordinateOfSubordinate(managerIdx, subIdx, subsubIdx) {
+            if (!isAdmin) {
+                alert('❌ Apenas administradores podem deletar quadros!');
+                return;
+            }
+            if (confirm('Tem certeza que deseja remover este subordinado?')) {
+                data.managers[managerIdx].subordinates[subIdx].subordinates.splice(subsubIdx, 1);
+                render();
+            }
+        }
+
+        // ===== RENDERIZAR CEO =====
+        function renderCEO() {
+            const container = document.getElementById('ceoObjectives');
+            container.innerHTML = '';
+
+            if (data.ceo.objectives.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9em;">Nenhum objetivo cadastrado</p>';
+                return;
+            }
+
+            data.ceo.objectives.forEach((obj, idx) => {
+                const status = calculateStatus(obj.progress);
+                const html = `
+                    <div class="objective-item">
+                        <input type="text" value="${obj.title}" onchange="data.ceo.objectives[${idx}].title = this.value; render();" placeholder="Nome do objetivo..." style="width: 100%; padding: 6px; border: 1px solid var(--border-light); background: var(--secondary-dark); color: #000000; border-radius: 3px; margin-bottom: 6px; font-family: 'Poppins'; font-size: 0.85em;">
+                        <div class="objective-krs">
+                            ${obj.keyResults.map((kr, krIdx) => {
+                                const krProgress = Math.min(kr.current / (kr.target || 1), 1);
+                                const krPercent = getPercent(krProgress);
+                                return `
+                                    <div class="kr-row">
+                                        <input type="number" step="1" value="${kr.current}" onchange="updateKRValue('ceo', 0, ${idx}, ${krIdx}, this.value)" placeholder="0">
+                                        <span>/</span>
+                                        <input type="number" step="1" value="${kr.target}" onchange="data.ceo.objectives[${idx}].keyResults[${krIdx}].target = parseFloat(this.value) || 100; calculateObjectiveProgress(data.ceo.objectives[${idx}]); render();" style="width: 50px;">
+                                        <div class="kr-bar">
+                                            <div class="kr-bar-fill ${calculateStatus(krProgress).status}" style="width: ${krPercent}%"></div>
+                                        </div>
+                                        <span style="font-size: 0.75em;">${krPercent}%</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div class="node-actions">
+                            <button class="btn-add" onclick="data.ceo.objectives[${idx}].keyResults.push({id: Date.now(), title: '', current: 0, target: 100}); render();" style="font-size: 0.7em; padding: 4px 8px;">+ KR</button>
+                            <button class="btn-remove" onclick="data.ceo.objectives.splice(${idx}, 1); render();">Remover</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            updateCEOProgress();
+        }
+
+        // ===== RENDERIZAR GERENTES E LIDERADOS =====
+        function renderManagers() {
+            const container = document.getElementById('level2');
+            container.innerHTML = '';
+
+            data.managers.forEach((manager, managerIdx) => {
+                const avgProgress = manager.objectives.length > 0
+                    ? manager.objectives.reduce((sum, obj) => sum + obj.progress, 0) / manager.objectives.length
+                    : 0;
+                const status = calculateStatus(avgProgress);
+
+                let html = `<div class="manager-column">`;
+
+                // BOTÃO + LIDERADO ACIMA DO CARD
+                html += `
+                    <div style="margin-bottom: 15px;">
+                        <button class="btn-add" onclick="showAddSubordinateModal(${managerIdx})" style="padding: 8px 15px; font-size: 0.85em; width: 100%; background: #000000;">+ Liderado</button>
+                    </div>
+                `;
+
+                // CARD DO GERENTE
+                html += `
+                    <div class="node" id="manager_${managerIdx}">
+                        <div class="node-header">
+                            <span class="role" onclick="editManagerRole(this, ${managerIdx})" style="cursor: pointer; flex: 1;">${manager.role}</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="progress-display">
+                            <div class="progress-bar-node">
+                                <div class="progress-fill ${status.status}" style="width: ${getPercent(avgProgress)}%">${getPercent(avgProgress)}%</div>
+                            </div>
+                            <div class="progress-badge ${status.status}">${getPercent(avgProgress)}%</div>
+                        </div>
+                        <div class="node-content" id="manager_content_${managerIdx}">
+                `;
+
+                // Objetivos do gerente
+                manager.objectives.forEach((obj, objIdx) => {
+                    const objStatus = calculateStatus(obj.progress);
+                    html += `
+                        <div class="objective-item">
+                            <input type="text" value="${obj.title}" onchange="data.managers[${managerIdx}].objectives[${objIdx}].title = this.value; render();" placeholder="Objetivo..." style="width: 100%; padding: 6px; border: 1px solid var(--border-light); background: var(--secondary-dark); color: #000000; border-radius: 3px; margin-bottom: 6px; font-family: 'Poppins'; font-size: 0.85em;">
+                            <div class="objective-krs">
+                                ${obj.keyResults.map((kr, krIdx) => {
+                                    const krProgress = Math.min(kr.current / (kr.target || 1), 1);
+                                    const krPercent = getPercent(krProgress);
+                                    return `
+                                        <div class="kr-row">
+                                            <input type="number" step="1" value="${kr.current}" onchange="updateKRValue('manager', ${managerIdx}, ${objIdx}, ${krIdx}, this.value)" placeholder="0">
+                                            <span>/</span>
+                                            <input type="number" step="1" value="${kr.target}" onchange="data.managers[${managerIdx}].objectives[${objIdx}].keyResults[${krIdx}].target = parseFloat(this.value) || 100; calculateObjectiveProgress(data.managers[${managerIdx}].objectives[${objIdx}]); render();" style="width: 50px;">
+                                            <div class="kr-bar">
+                                                <div class="kr-bar-fill ${calculateStatus(krProgress).status}" style="width: ${krPercent}%"></div>
+                                            </div>
+                                            <span style="font-size: 0.75em;">${krPercent}%</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                            <div class="node-actions">
+                                <button class="btn-add" onclick="data.managers[${managerIdx}].objectives[${objIdx}].keyResults.push({id: Date.now(), title: '', current: 0, target: 100}); render();" style="font-size: 0.7em; padding: 4px 8px;">+ KR</button>
+                                <button class="btn-remove" onclick="data.managers[${managerIdx}].objectives.splice(${objIdx}, 1); render();">X</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                        <div class="node-actions">
+                            <button class="btn-add" onclick="addManagerObjective(${managerIdx})">+ Objetivo</button>
+                            <button class="btn-remove" onclick="removeManager(${managerIdx})" style="${!isAdmin ? 'opacity: 0.5; cursor: not-allowed;' : ''}">Remover C-LEVEL</button>
+                        </div>
+                    </div>
+                `;
+
+                // LIDERADOS DO GERENTE
+                if (manager.subordinates && manager.subordinates.length > 0) {
+                    html += `<div class="subordinates-level" id="subordinates_${managerIdx}">`;
+                    
+                    manager.subordinates.forEach((sub, subIdx) => {
+                        const subAvgProgress = sub.objectives.length > 0
+                            ? sub.objectives.reduce((sum, obj) => sum + obj.progress, 0) / sub.objectives.length
+                            : 0;
+                        const subStatus = calculateStatus(subAvgProgress);
+
+                        html += `
+                            <div class="node-subordinate" id="sub_${managerIdx}_${subIdx}">
+                                <div class="node-header">
+                                    <span class="role">${sub.area}</span>
+                                    <span class="toggle">▼</span>
+                                </div>
+                                <div style="font-size: 0.9em; color: #000000; margin-bottom: 10px; font-weight: 600; text-align: center; cursor: pointer;" onclick="editName(this, ${managerIdx}, ${subIdx})">
+                                    ${sub.name}
+                                </div>
+                                <div class="progress-display">
+                                    <div class="progress-bar-node">
+                                        <div class="progress-fill ${subStatus.status}" style="width: ${getPercent(subAvgProgress)}%">${getPercent(subAvgProgress)}%</div>
+                                    </div>
+                                </div>
+                                <div class="node-content" id="sub_content_${managerIdx}_${subIdx}">
+                        `;
+
+                        // Objetivos do liderado
+                        sub.objectives.forEach((obj, objIdx) => {
+                            html += `
+                                <div class="objective-item">
+                                    <input type="text" value="${obj.title}" onchange="data.managers[${managerIdx}].subordinates[${subIdx}].objectives[${objIdx}].title = this.value; render();" placeholder="Objetivo..." style="width: 100%; padding: 6px; border: 1px solid var(--border-light); background: var(--secondary-dark); color: #000000; border-radius: 3px; margin-bottom: 6px; font-family: 'Poppins'; font-size: 0.8em;">
+                                    <div class="objective-krs">
+                                        ${obj.keyResults.map((kr, krIdx) => {
+                                            const krProgress = Math.min(kr.current / (kr.target || 1), 1);
+                                            const krPercent = getPercent(krProgress);
+                                            return `
+                                                <div class="kr-row">
+                                                    <input type="number" step="1" value="${kr.current}" onchange="data.managers[${managerIdx}].subordinates[${subIdx}].objectives[${objIdx}].keyResults[${krIdx}].current = parseFloat(this.value) || 0; calculateObjectiveProgress(data.managers[${managerIdx}].subordinates[${subIdx}].objectives[${objIdx}]); render();" placeholder="0">
+                                                    <span>/</span>
+                                                    <input type="number" step="1" value="${kr.target}" onchange="data.managers[${managerIdx}].subordinates[${subIdx}].objectives[${objIdx}].keyResults[${krIdx}].target = parseFloat(this.value) || 100; calculateObjectiveProgress(data.managers[${managerIdx}].subordinates[${subIdx}].objectives[${objIdx}]); render();" style="width: 45px;">
+                                                    <div class="kr-bar">
+                                                        <div class="kr-bar-fill ${calculateStatus(krProgress).status}" style="width: ${krPercent}%"></div>
+                                                    </div>
+                                                    <span style="font-size: 0.75em;">${krPercent}%</span>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                    <div class="node-actions">
+                                        <button class="btn-add" onclick="data.managers[${managerIdx}].subordinates[${subIdx}].objectives[${objIdx}].keyResults.push({id: Date.now(), title: '', current: 0, target: 100}); render();" style="font-size: 0.65em; padding: 3px 6px;">+ KR</button>
+                                        <button class="btn-remove" onclick="data.managers[${managerIdx}].subordinates[${subIdx}].objectives.splice(${objIdx}, 1); render();">X</button>
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        html += `
+                                </div>
+                                <div class="node-actions">
+                                    <button class="btn-add" onclick="addSubordinateObjective(${managerIdx}, ${subIdx})" style="font-size: 0.7em; padding: 5px 8px;">+ Objetivo</button>
+                                    <button class="btn-add" onclick="showAddSubordinateModal(${managerIdx}, ${subIdx})" style="font-size: 0.7em; padding: 5px 8px; background: #000000;">+ Liderado</button>
+                                    <button class="btn-remove" onclick="removeSubordinate(${managerIdx}, ${subIdx})" ${!isAdmin ? 'disabled title="Apenas Admin pode deletar"' : ''}>Remover</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `
+                        </div>
+                    `;
+                }
+
+
+                
+                // Sempre mostrar botão de adicionar liderado
+                // (Agora está acima do card, não precisa aqui)
+
+                html += `</div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function addManagerObjective(idx) {
+            const obj = {
+                id: Date.now(),
+                title: "",
+                keyResults: [
+                    { id: Date.now() + 1, title: "", current: 0, target: 100 }
+                ],
+                progress: 0
+            };
+            data.managers[idx].objectives.push(obj);
+            render();
+        }
+
+        function addSubordinateObjective(managerIdx, subIdx) {
+            const obj = {
+                id: Date.now(),
+                title: "",
+                keyResults: [
+                    { id: Date.now() + 1, title: "", current: 0, target: 100 }
+                ],
+                progress: 0
+            };
+            data.managers[managerIdx].subordinates[subIdx].objectives.push(obj);
+            render();
+        }
+
+        // ===== RENDERIZAR SUBORDINADOS DOS SUBORDINADOS (NÍVEL 3) =====
+        function renderLevel3Subordinates() {
+            const container = document.getElementById('level3');
+            container.innerHTML = '';
+
+            data.managers.forEach((manager, managerIdx) => {
+                if (manager.subordinates) {
+                    manager.subordinates.forEach((sub, subIdx) => {
+                        if (sub.subordinates && sub.subordinates.length > 0) {
+                            // Cada Account tem seus próprios subordinados em uma linha horizontal
+                            let groupHtml = `<div class="subordinates-level" id="level3_group_${managerIdx}_${subIdx}">`;
+
+                            sub.subordinates.forEach((subsub, subsubIdx) => {
+                                const subsubAvgProgress = subsub.objectives.length > 0
+                                    ? subsub.objectives.reduce((sum, obj) => sum + obj.progress, 0) / subsub.objectives.length
+                                    : 0;
+                                const subsubStatus = calculateStatus(subsubAvgProgress);
+
+                                groupHtml += `
+                                    <div class="node-subordinate" id="subsub_${managerIdx}_${subIdx}_${subsubIdx}">
+                                        <div class="node-header">
+                                            <span class="role">${subsub.area}</span>
+                                            <span class="toggle">▼</span>
+                                        </div>
+                                        <div style="font-size: 0.9em; color: #000000; margin-bottom: 10px; font-weight: 600; text-align: center; cursor: pointer;" onclick="editName(this, ${managerIdx}, ${subIdx}, ${subsubIdx})">
+                                            ${subsub.name}
+                                        </div>
+                                        <div class="progress-display">
+                                            <div class="progress-bar-node">
+                                                <div class="progress-fill ${subsubStatus.status}" style="width: ${getPercent(subsubAvgProgress)}%">${getPercent(subsubAvgProgress)}%</div>
+                                            </div>
+                                        </div>
+                                        <div class="node-content" id="subsub_content_${managerIdx}_${subIdx}_${subsubIdx}">
+                                `;
+
+                                // Objetivos do liderado do líder operacional
+                                subsub.objectives.forEach((obj, objIdx) => {
+                                    const objStatus = calculateStatus(obj.progress);
+                                    groupHtml += `
+                                        <div class="objective-item">
+                                            <input type="text" value="${obj.title}" onchange="data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives[${objIdx}].title = this.value; render();" placeholder="Objetivo..." style="width: 100%; padding: 6px; border: 1px solid var(--border-light); background: var(--secondary-dark); color: #000000; border-radius: 3px; margin-bottom: 6px; font-family: 'Poppins'; font-size: 0.8em;">
+                                            <div class="objective-krs">
+                                                ${obj.keyResults.map((kr, krIdx) => {
+                                                    const krProgress = Math.min(kr.current / (kr.target || 1), 1);
+                                                    const krPercent = getPercent(krProgress);
+                                                    return `
+                                                        <div class="kr-row">
+                                                            <input type="number" step="1" value="${kr.current}" onchange="data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives[${objIdx}].keyResults[${krIdx}].current = parseFloat(this.value) || 0; calculateObjectiveProgress(data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives[${objIdx}]); render();" placeholder="0">
+                                                            <span>/</span>
+                                                            <input type="number" step="1" value="${kr.target}" onchange="data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives[${objIdx}].keyResults[${krIdx}].target = parseFloat(this.value) || 100; calculateObjectiveProgress(data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives[${objIdx}]); render();" style="width: 45px;">
+                                                            <div class="kr-bar">
+                                                                <div class="kr-bar-fill ${calculateStatus(krProgress).status}" style="width: ${krPercent}%"></div>
+                                                            </div>
+                                                            <span style="font-size: 0.75em;">${krPercent}%</span>
+                                                        </div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                            <div class="node-actions">
+                                                <button class="btn-add" onclick="data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives[${objIdx}].keyResults.push({id: Date.now(), title: '', current: 0, target: 100}); render();" style="font-size: 0.65em; padding: 3px 6px;">+ KR</button>
+                                                <button class="btn-remove" onclick="data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives.splice(${objIdx}, 1); render();">X</button>
+                                            </div>
+                                        </div>
+                                    `;
+                                });
+
+                                groupHtml += `
+                                        </div>
+                                        <div class="node-actions">
+                                            <button class="btn-add" onclick="data.managers[${managerIdx}].subordinates[${subIdx}].subordinates[${subsubIdx}].objectives.push({id: Date.now(), title: '', keyResults: [{id: Date.now() + 1, title: '', current: 0, target: 100}], progress: 0}); render();" style="font-size: 0.7em; padding: 5px 8px;">+ Objetivo</button>
+                                            <button class="btn-remove" onclick="removeSubordinateOfSubordinate(${managerIdx}, ${subIdx}, ${subsubIdx})" ${!isAdmin ? 'disabled title="Apenas Admin pode deletar"' : ''}>Remover</button>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+
+                            groupHtml += `</div>`;
+                            container.innerHTML += groupHtml;
+                        }
+                    });
+                }
+            });
+        }
+
+        // ===== ATUALIZAR PROGRESSO =====
+        function updateCEOProgress() {
+            const avgProgress = data.ceo.objectives.length > 0
+                ? data.ceo.objectives.reduce((sum, obj) => sum + obj.progress, 0) / data.ceo.objectives.length
+                : 0;
+            const status = calculateStatus(avgProgress);
+            const percent = getPercent(avgProgress);
+
+            document.getElementById('ceoProgress').style.width = percent + '%';
+            document.getElementById('ceoProgress').textContent = percent + '%';
+            document.getElementById('ceoProgress').className = `progress-fill ${status.status}`;
+            document.getElementById('ceoStatus').className = `progress-badge ${status.status}`;
+            document.getElementById('ceoStatus').textContent = percent + '%';
+        }
+
+        function updateCompanyProgress() {
+            const avgProgress = data.ceo.objectives.length > 0
+                ? data.ceo.objectives.reduce((sum, obj) => sum + obj.progress, 0) / data.ceo.objectives.length
+                : 0;
+            const status = calculateStatus(avgProgress);
+            const percent = getPercent(avgProgress);
+
+            document.getElementById('companyProgress').style.width = percent + '%';
+            document.getElementById('companyProgress').textContent = percent + '%';
+            document.getElementById('companyProgress').className = `progress-fill ${status.status}`;
+            document.getElementById('companyStatus').className = `progress-badge ${status.status}`;
+            document.getElementById('companyStatus').textContent = percent + '%';
+        }
+
+        // ===== DESENHAR LINHAS COM SVG =====
+        function drawConnectors() {
+            const svg = document.getElementById('connectorSVG');
+            svg.innerHTML = '';
+
+            const companyNode = document.getElementById('companyNode');
+            const ceoNode = document.getElementById('ceoNode');
+            const level2 = document.getElementById('level2');
+            const level3 = document.getElementById('level3');
+
+            if (!companyNode || !ceoNode) return;
+
+            const companyRect = companyNode.getBoundingClientRect();
+            const ceoRect = ceoNode.getBoundingClientRect();
+            const treeWrapper = document.querySelector('.tree-wrapper');
+            const wrapperRect = treeWrapper.getBoundingClientRect();
+
+            // Linha Company -> CEO
+            const companyX = companyRect.left - wrapperRect.left + companyRect.width / 2;
+            const companyY = companyRect.top - wrapperRect.top + companyRect.height;
+            const ceoX = ceoRect.left - wrapperRect.left + ceoRect.width / 2;
+            const ceoY = ceoRect.top - wrapperRect.top;
+
+            svg.innerHTML += `<line x1="${companyX}" y1="${companyY}" x2="${ceoX}" y2="${ceoY}" stroke="#cccccc" stroke-width="2"/>`;
+
+            // Linhas CEO -> Gerentes (Level 2)
+            const managers = level2.querySelectorAll('.node:not(.node-subordinate)');
+            managers.forEach(manager => {
+                const managerRect = manager.getBoundingClientRect();
+                const managerX = managerRect.left - wrapperRect.left + managerRect.width / 2;
+                const managerY = managerRect.top - wrapperRect.top;
+
+                svg.innerHTML += `<line x1="${ceoX}" y1="${ceoY + ceoRect.height}" x2="${managerX}" y2="${managerY}" stroke="#cccccc" stroke-width="2"/>`;
+            });
+
+            // Linhas Gerente -> Liderados (Level 2, subordinates)
+            const subordinates = level2.querySelectorAll('.node-subordinate');
+            subordinates.forEach(sub => {
+                const subRect = sub.getBoundingClientRect();
+                const subX = subRect.left - wrapperRect.left + subRect.width / 2;
+                const subY = subRect.top - wrapperRect.top;
+
+                const managerColumn = sub.closest('.manager-column');
+                if (managerColumn) {
+                    const managerNode = managerColumn.querySelector('.node:not(.node-subordinate)');
+                    if (managerNode) {
+                        const managerRect = managerNode.getBoundingClientRect();
+                        const managerX = managerRect.left - wrapperRect.left + managerRect.width / 2;
+                        const managerY = managerRect.top - wrapperRect.top + managerRect.height;
+
+                        svg.innerHTML += `<line x1="${managerX}" y1="${managerY}" x2="${subX}" y2="${subY}" stroke="#cccccc" stroke-width="2"/>`;
+                    }
+                }
+            });
+
+            // Linhas Liderados Operacionais -> seus Liderados (Level 3)
+            data.managers.forEach((manager, managerIdx) => {
+                if (manager.subordinates) {
+                    manager.subordinates.forEach((sub, subIdx) => {
+                        const parentNode = level2.querySelector(`#sub_${managerIdx}_${subIdx}`);
+                        if (parentNode && sub.subordinates && sub.subordinates.length > 0) {
+                            const parentRect = parentNode.getBoundingClientRect();
+                            const parentX = parentRect.left - wrapperRect.left + parentRect.width / 2;
+                            const parentY = parentRect.top - wrapperRect.top + parentRect.height;
+
+                            sub.subordinates.forEach((subsub, subsubIdx) => {
+                                const childNode = level3.querySelector(`#subsub_${managerIdx}_${subIdx}_${subsubIdx}`);
+                                if (childNode) {
+                                    const childRect = childNode.getBoundingClientRect();
+                                    const childX = childRect.left - wrapperRect.left + childRect.width / 2;
+                                    const childY = childRect.top - wrapperRect.top;
+
+                                    svg.innerHTML += `<line x1="${parentX}" y1="${parentY}" x2="${childX}" y2="${childY}" stroke="#cccccc" stroke-width="2"/>`;
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        // ===== DASHBOARD =====
+        function updateDashboard() {
+            let total = 0, sum = 0, green = 0, yellow = 0, red = 0;
+
+            data.ceo.objectives.forEach(obj => {
+                total++;
+                sum += obj.progress;
+                const s = calculateStatus(obj.progress);
+                if (s.status === 'green') green++;
+                else if (s.status === 'yellow') yellow++;
+                else red++;
+            });
+
+            data.managers.forEach(manager => {
+                manager.objectives.forEach(obj => {
+                    total++;
+                    sum += obj.progress;
+                    const s = calculateStatus(obj.progress);
+                    if (s.status === 'green') green++;
+                    else if (s.status === 'yellow') yellow++;
+                    else red++;
+                });
+
+                if (manager.subordinates) {
+                    manager.subordinates.forEach(sub => {
+                        sub.objectives.forEach(obj => {
+                            total++;
+                            sum += obj.progress;
+                            const s = calculateStatus(obj.progress);
+                            if (s.status === 'green') green++;
+                            else if (s.status === 'yellow') yellow++;
+                            else red++;
+                        });
+
+                        // Contar objetivos dos subordinados dos subordinados
+                        if (sub.subordinates) {
+                            sub.subordinates.forEach(subsub => {
+                                subsub.objectives.forEach(obj => {
+                                    total++;
+                                    sum += obj.progress;
+                                    const s = calculateStatus(obj.progress);
+                                    if (s.status === 'green') green++;
+                                    else if (s.status === 'yellow') yellow++;
+                                    else red++;
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+
+            const avg = total > 0 ? (sum / total) * 100 : 0;
+
+            document.getElementById('totalOKRs').textContent = total;
+            document.getElementById('avgCompletion').textContent = Math.round(avg) + '%';
+            document.getElementById('onTrackCount').textContent = green;
+            document.getElementById('atRiskCount').textContent = yellow;
+            document.getElementById('offTrackCount').textContent = red;
+        }
+
+        // ===== TOGGLES =====
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('toggle')) {
+                const node = e.target.closest('.node, .node-subordinate');
+                if (node) {
+                    node.classList.toggle('collapsed');
+                    setTimeout(() => drawConnectors(), 300);
+                }
+            }
+        });
+
+        // ===== RENDER GERAL =====
+        function render() {
+            renderCEO();
+            renderManagers();
+            renderLevel3Subordinates();
+            updateCompanyProgress();
+            updateDashboard();
+            setTimeout(() => drawConnectors(), 100);
+            saveData();
+            createBackup();
+            setTimeout(() => updateCEONameDisplay(), 50);
+        }
+
+        // ===== PERSISTÊNCIA =====
+        function saveData() {
+            localStorage.setItem('okrsTree', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('okrsTree');
+            if (saved) {
+                try {
+                    const loaded = JSON.parse(saved);
+                    // Garantir que os dados carregados mantenham a estrutura correta
+                    if (loaded.managers) {
+                        data.managers.forEach((manager, idx) => {
+                            if (loaded.managers[idx]) {
+                                manager.name = loaded.managers[idx].name;
+                                manager.role = loaded.managers[idx].role;
+                                manager.objectives = loaded.managers[idx].objectives || [];
+                                manager.subordinates = loaded.managers[idx].subordinates || [];
+                                
+                                // Garantir subordinates em cada subordinado
+                                if (manager.subordinates) {
+                                    manager.subordinates.forEach(sub => {
+                                        if (!sub.subordinates) {
+                                            sub.subordinates = [];
+                                        }
+                                    });
+                                }
+                            }
+                        });
+                    }
+                    if (loaded.ceo) data.ceo = loaded.ceo;
+                    if (loaded.company) data.company = loaded.company;
+                } catch (e) {
+                    console.error('Erro ao carregar dados:', e);
+                }
+            }
+            document.getElementById('companyObjective').value = data.company.objective;
+            render();
+        }
+
+        function clearAllData() {
+            if (confirm('Tem certeza que deseja limpar todos os dados?')) {
+                localStorage.removeItem('okrsTree');
+                location.reload();
+            }
+        }
+
+        function exportJSON() {
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `okrs_tree_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+        }
+
+        function exportCSV() {
+            let csv = 'Nível,Pessoa,Área,Objetivo,KR,Atual,Target,Progresso,Status\n';
+            
+            data.ceo.objectives.forEach(obj => {
+                const status = calculateStatus(obj.progress);
+                obj.keyResults.forEach(kr => {
+                    csv += `CEO,Erik Alexandre,CEO,"${obj.title}","${kr.title}",${kr.current},${kr.target},${getPercent(obj.progress)}%,${status.text}\n`;
+                });
+            });
+
+            data.managers.forEach(m => {
+                m.objectives.forEach(obj => {
+                    const status = calculateStatus(obj.progress);
+                    obj.keyResults.forEach(kr => {
+                        csv += `Gerente,${m.name},${m.role},"${obj.title}","${kr.title}",${kr.current},${kr.target},${getPercent(obj.progress)}%,${status.text}\n`;
+                    });
+                });
+
+                if (m.subordinates) {
+                    m.subordinates.forEach(sub => {
+                        sub.objectives.forEach(obj => {
+                            const status = calculateStatus(obj.progress);
+                            obj.keyResults.forEach(kr => {
+                                csv += `Subordinado,${sub.name},${sub.area},"${obj.title}","${kr.title}",${kr.current},${kr.target},${getPercent(obj.progress)}%,${status.text}\n`;
+                            });
+                        });
+                    });
+                }
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `okrs_tree_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // ===== EVENT LISTENERS =====
+        document.getElementById('companyObjective').addEventListener('change', (e) => {
+            data.company.objective = e.target.value;
+            saveData();
+        });
+
+        function getCEOName() {
+            const savedName = localStorage.getItem('ceoName');
+            return savedName || '👔 CEO - Erik Alexandre';
+        }
+
+        // Função para atualizar o nome do CEO no DOM após edição
+        function updateCEONameDisplay() {
+            const ceoRoleElement = document.querySelector('#ceoNode .node-header .role');
+            if (ceoRoleElement) {
+                ceoRoleElement.textContent = getCEOName();
+                ceoRoleElement.style.cursor = 'pointer';
+                ceoRoleElement.style.flex = '1';
+                ceoRoleElement.onclick = function(e) {
+                    e.preventDefault();
+                    editCEOName(this);
+                };
+            }
+        }
+
+        window.addEventListener('resize', () => drawConnectors());
+
+        // ===== INICIALIZAR =====
+        loadData();
+        setTimeout(() => updateCEONameDisplay(), 100);
+    </script>
+</body>
+</html>
